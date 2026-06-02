@@ -1,4 +1,4 @@
-class portfolio:
+class Portfolio:
     def __init__(self):
         self.Asset = []
         
