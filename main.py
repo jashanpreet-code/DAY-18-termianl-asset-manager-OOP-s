@@ -17,6 +17,7 @@ if data == "stock":
     number_of_shares = input("enter number of shares you are buying: ")
     asset = Asset(stock_ticker,stock_name,buying_price,number_of_shares)
     port.save_to_disk(asset)
+    port.load_from_disk()
     
     
     

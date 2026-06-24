@@ -1,3 +1,4 @@
+import json
 class Portfolio_class:
     def __init__(self):
         self.Asset = {}
@@ -15,11 +16,14 @@ class Portfolio_class:
         self.Asset['stock_ticker'] = data_object.ticker
         self.Asset['buy'] = data_object.buy
         self.Asset['number of shares'] = data_object.number_of_shares
-        try:
-            with open("data.json","w") as add_asset:
-                add_asset.write(Asset)
+        print(self.Asset)
+        with open("data.json","a",encoding = "utf-8") as add_asset:
+                json.dump(self.Asset,add_asset)
+        
+            
     
     def load_from_disk(self):
-        pass
+        with open("data.json",encoding = "utf-8") as reader:
+            print(reader.read())
     
 #second branch comit
