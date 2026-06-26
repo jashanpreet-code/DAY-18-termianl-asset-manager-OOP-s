@@ -21,7 +21,7 @@ while run:
         port.data_list(asset)
         port.load_from_disk()
     
-    
+      #that .ignore is working or not 
     
     
 with open("data.json",'w') as dt:
