@@ -20,13 +20,22 @@ class Portfolio_class:
     def save_to_file(self,st_info):
         with open("data.json","r+",encoding = "utf-8") as add_asset:
             try:
+                # print(st_info)
                 data = json.load(add_asset)
-            except json.JSONDecodeError:
-                data = []
-                data.append(st_info)
-                add_asset.seek(0)
-                json.dump(self.Asset,add_asset)
-                add_asset.truncate()
+                print("fda")
+                type(data)
+            except json.JSONDecodeError as dc:
+                print(dc)
+                datas = []
+                # datas.append(data)
+                datas.append(st_info)
+            #    print(datas)
+            #    datas = st_info 
+                # print(f"{datas} second time")   
+                # add_asset.seek(0)   
+            next_line = json.dumps(st_info)
+            add_asset.write(next_line + '\n')
+            # add_asset.truncate()
         
                 
             
@@ -36,7 +45,7 @@ class Portfolio_class:
         self.Asset['stock_ticker'] = data_object.ticker
         self.Asset['buy'] = data_object.buy
         self.Asset['number of shares'] = data_object.number_of_shares
-        print(self.Asset)
+        # print(self.Asset)
         self.save_to_file(self.Asset)
         
         
