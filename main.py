@@ -2,6 +2,7 @@ import os
 from asset import Asset 
 from portfolio import Portfolio_class
 import datetime
+from sercher import all_searches as search
 
 #second branch commit 
 
@@ -29,8 +30,9 @@ def main():
     while run:
         if data == "stock": 
             stock_entery()
-        elif data == "assets":
+        if data == "assets":
             print_all_assets()
+            break
             
             
 def date():
@@ -110,11 +112,14 @@ def stock_entery():
         port.load_from_disk()
         
 def print_all_assets():
-    asset_data = Asset()
-    info = input("For all the assests name type (NAMES)"
-                 "For the total value of all assets type (TOTAL)"
+    asset_data = search()
+    info = input("For all the assests name type (NAMES)\n"
+                 "For the total value of all assets type (TOTAL)\n"
                  "For date of assets type (DATE)").lower().strip()
-    asset_data.all_assets()
+    # asset_data.all_assets()
+    asset_data.asset_with_date_time()
+    
+    
     
     
     

@@ -14,14 +14,9 @@ class Portfolio_class:
             except json.JSONDecodeError as dc:
                 print(dc)
                 datas = []
-                # datas.append(data)
-                datas.append(st_info)
-            #    print(datas)
-            #    datas = st_info 
-                # print(f"{datas} second time")   
-                # add_asset.seek(0)   
+                datas.append(st_info)  
             next_line = json.dumps(st_info)
-            add_asset.write(next_line + '\n')
+            add_asset.write(next_line + ','+'\n')
             # add_asset.truncate()
         
                 
