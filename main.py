@@ -1,12 +1,12 @@
 import os
 from asset import Asset 
 from portfolio import Portfolio_class
+import datetime
 
 #second branch commit 
 
 def main():
-    process = True
-    while process:
+    while True:
         data = input(
             "\n --MAIN MENU-- \n"
             "type (STOCK) for new entery \n"
@@ -16,21 +16,27 @@ def main():
             "ENTER YOUR CHOICE: ").lower().strip()
         if data == "":
             print("\n Enter the command from (STOCK,ASSETS,SEARCH)\n")
-            process = True
+            continue
         elif data not in ['stock','assets','search','quit']:
-            process = True
+            continue
         elif data == quit:
-            process = False
+            break
         else: 
-            process = False
+            break
 
     run = True
 
     while run:
         if data == "stock": 
             stock_entery()
+        elif data == "assets":
+            print_all_assets()
             
             
+def date():
+    dates = datetime.datetime.now()
+    return str(dates)
+    
             
 def stock_namer():    
         while True:
@@ -86,22 +92,32 @@ def number_shares():
 def stock_entery():
         port = Portfolio_class()
         stock_name = stock_namer()
-        print(stock_name)
+        # print(stock_name)
         
         stock_ticker = stock_ticker_fun()
-        print(stock_ticker)
+        # print(stock_ticker)
         
         buying_price = buying_price_fun()
-        print(buying_price)
+        # print(buying_price)
         
         number_of_shares = number_shares()
-        print(number_of_shares)
+        # print(number_of_shares)
         
-        asset = Asset(stock_ticker,stock_name,buying_price,number_of_shares)
+        date_time = date()
+        
+        asset = Asset(stock_ticker,stock_name,buying_price,number_of_shares,date_time)
         port.data_list(asset)
         port.load_from_disk()
         
-        
+def print_all_assets():
+    asset_data = Asset()
+    info = input("For all the assests name type (NAMES)"
+                 "For the total value of all assets type (TOTAL)"
+                 "For date of assets type (DATE)").lower().strip()
+    asset_data.all_assets()
+    
+    
+    
     
 
                 
@@ -120,8 +136,7 @@ def stock_entery():
       #that .ignore is working or not 
     
     
-with open("data.json",'w') as dt:
-    pass
+
     
 main()
 

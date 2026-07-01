@@ -3,20 +3,7 @@ class Portfolio_class:
     def __init__(self):
         self.Asset = {}
         
-        
-        
-    def buy_asset(self):
-        pass
-    
-    def display_portfolio(self):
-        pass
-    
-    
-    # def indexer(self):
-    #     with open("counter.txt","r",encoding = 'utf-8') as ct:
-    #         count = int(ct.read())
-    #     return count
-            
+
     def save_to_file(self,st_info):
         with open("data.json","r+",encoding = "utf-8") as add_asset:
             try:
@@ -45,14 +32,12 @@ class Portfolio_class:
         self.Asset['stock_ticker'] = data_object.ticker
         self.Asset['buy'] = data_object.buy
         self.Asset['number of shares'] = data_object.number_of_shares
+        self.Asset['date_time'] = data_object.date_time
         # print(self.Asset)
         self.save_to_file(self.Asset)
         
-        
-    
-                
+         
     def load_from_disk(self):
         with open("data.json",encoding = "utf-8") as reader:
             print(reader.read())
     
-#second branch comit
