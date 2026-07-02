@@ -4,6 +4,12 @@ class Portfolio_class:
         self.Asset = {}
         
 
+    
+    def writing_file(self,ad):
+        with open("data.json",'w',encoding='utf-8') as writer:
+            json.dump(ad,writer,indent = 4)       
+            
+            
     def save_to_file(self,st_info):
         with open("data.json","r+",encoding = "utf-8") as add_asset:
             try:
@@ -13,12 +19,14 @@ class Portfolio_class:
                 type(data)
             except json.JSONDecodeError as dc:
                 print(dc)
-                datas = []
-                datas.append(st_info)  
-            next_line = json.dumps(st_info)
-            add_asset.write(next_line + ','+'\n')
+                data = []
+            data.append(st_info) 
+            self.writing_file(data)
+            # next_line = json.dumps(data)
+            # add_asset.write(next_line +'\n')
             # add_asset.truncate()
-        
+    
+    
                 
             
     def data_list(self,data_object):
