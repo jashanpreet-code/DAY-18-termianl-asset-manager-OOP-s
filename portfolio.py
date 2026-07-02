@@ -26,9 +26,7 @@ class Portfolio_class:
             # add_asset.write(next_line +'\n')
             # add_asset.truncate()
     
-    
-                
-            
+               
     def data_list(self,data_object):
         print(data_object.shares)
         self.Asset['stock_name'] = data_object.shares
